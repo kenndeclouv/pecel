@@ -10,6 +10,14 @@ use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('can:products:view')->only(['index', 'show']);
+        $this->middleware('can:products:create')->only(['create', 'store']);
+        $this->middleware('can:products:edit')->only(['edit', 'update']);
+        $this->middleware('can:products:delete')->only(['destroy']);
+    }
+
     public function index(Request $request)
     {
         $query = Product::with('category');

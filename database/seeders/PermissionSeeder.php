@@ -71,6 +71,33 @@ class PermissionSeeder extends Seeder
             $firstUser->assignRole('super-admin');
         }
 
-        $this->command->info('✅  Permissions seeded and super-admin role assigned.');
+        $user = Role::firstOrCreate([
+            'name' => 'user',
+            'guard_name' => 'web',
+        ]);
+        $user->syncPermissions([
+            'orders:view',
+            'orders:create',
+        ]);
+
+        $admin = Role::firstOrCreate([
+            'name' => 'admin',
+            'guard_name' => 'web',
+        ]);
+        $admin->syncPermissions([
+            'orders:view',
+            'orders:create',
+            'orders:manage',
+            'products:view',
+            'products:create',
+            'products:edit',
+            'products:delete',
+            'categories:view',
+            'categories:create',
+            'categories:edit',
+            'categories:delete',
+        ]);
+
+        $this->command->info('✅  Permissions and roles seeded.');
     }
 }

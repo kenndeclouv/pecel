@@ -8,6 +8,14 @@ use Spatie\Permission\Models\Role;
 
 class RoleController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('can:roles:view')->only(['index']);
+        $this->middleware('can:roles:create')->only(['create', 'store']);
+        $this->middleware('can:roles:edit')->only(['edit', 'update', 'permissions', 'updatePermissions']);
+        $this->middleware('can:roles:delete')->only(['destroy']);
+    }
+
     public function index()
     {
         $roles = Role::withCount('permissions')->get();

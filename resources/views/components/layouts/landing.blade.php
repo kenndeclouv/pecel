@@ -209,31 +209,32 @@
 
     {{-- ── JSON-LD Structured Data (Restaurant / LocalBusiness) ──────────── --}}
     @if (config('seo.jsonld.enabled'))
-        <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "{{ config('seo.jsonld.type') }}",
-        "name": "{{ config('seo.jsonld.name') }}",
-        "description": "{{ config('seo.jsonld.desc') }}",
-        "url": "{{ config('seo.url') }}",
-        "telephone": "{{ config('seo.jsonld.telephone') }}",
-        "priceRange": "{{ config('seo.jsonld.price_range') }}",
-        "servesCuisine": "{{ config('seo.jsonld.cuisine') }}",
-        "openingHours": "{{ config('seo.jsonld.opening_hours') }}",
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "{{ config('seo.jsonld.address') }}",
-            "addressCountry": "ID"
-        },
-        "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": {{ config('seo.jsonld.latitude') }},
-            "longitude": {{ config('seo.jsonld.longitude') }}
-        },
-        "image": "{{ config('seo.url') . config('seo.og.image') }}",
-        "sameAs": []
-    }
-    </script>
+        @php
+            $jsonLd = [
+                '@context' => 'https://schema.org',
+                '@type' => config('seo.jsonld.type'),
+                'name' => config('seo.jsonld.name'),
+                'description' => config('seo.jsonld.desc'),
+                'url' => config('seo.url'),
+                'telephone' => config('seo.jsonld.telephone'),
+                'priceRange' => config('seo.jsonld.price_range'),
+                'servesCuisine' => config('seo.jsonld.cuisine'),
+                'openingHours' => config('seo.jsonld.opening_hours'),
+                'address' => [
+                    '@type' => 'PostalAddress',
+                    'addressLocality' => config('seo.jsonld.address'),
+                    'addressCountry' => 'ID',
+                ],
+                'geo' => [
+                    '@type' => 'GeoCoordinates',
+                    'latitude' => (float) config('seo.jsonld.latitude'),
+                    'longitude' => (float) config('seo.jsonld.longitude'),
+                ],
+                'image' => config('seo.url') . config('seo.og.image'),
+                'sameAs' => [],
+            ];
+        @endphp
+        <script type="application/ld+json">{!! json_encode($jsonLd, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}</script>
     @endif
 </head>
 
@@ -242,14 +243,11 @@
     <!-- ─── Navbar ──────────────────────────────────────────────────────────── -->
     <nav class="landing-nav">
         <div class="container-xl d-flex align-items-center justify-content-between">
-            <a href="{{ route('landing') }}" class="d-flex align-items-center gap-2 text-decoration-none">
-                <img src="{{ asset('assets/images/logo-dark.png') }}" alt="logo" height="28" class="logo-dark">
-                <img src="{{ asset('assets/images/logo.png') }}" alt="logo" height="28" class="logo-light">
-            </a>
+            <x-logo></x-logo>
             <div class="d-flex align-items-center gap-3">
-                <a href="#features" class="text-body text-decoration-none fw-semibold d-none d-md-inline">Fitur</a>
-                <a href="#products" class="text-body text-decoration-none fw-semibold d-none d-md-inline">Produk</a>
-                <a href="#about" class="text-body text-decoration-none fw-semibold d-none d-md-inline">Tentang</a>
+                <a href="#kenapa" class="text-body text-decoration-none fw-semibold d-none d-md-inline">Kenapa</a>
+                <a href="#menu" class="text-body text-decoration-none fw-semibold d-none d-md-inline">Menu</a>
+                <a href="#testimoni" class="text-body text-decoration-none fw-semibold d-none d-md-inline">Testimoni</a>
                 @auth
                     <a href="{{ route('dashboard') }}" class="btn btn-primary btn-sm">
                         <i class="ti ti-dashboard me-1"></i> Dashboard
@@ -270,13 +268,7 @@
         <div class="container-xl">
             <div class="row align-items-center">
                 <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
-                    <a href="{{ route('landing') }}"
-                        class="d-inline-flex align-items-center gap-2 text-decoration-none mb-1">
-                        <img src="{{ asset('assets/images/logo-dark.png') }}" alt="logo" height="22"
-                            class="logo-dark">
-                        <img src="{{ asset('assets/images/logo.png') }}" alt="logo" height="22"
-                            class="logo-light">
-                    </a>
+                    <x-logo></x-logo>
                     <p class="text-muted fs-12 mb-0">© {{ date('Y') }} {{ config('app.name') }}. Dibuat oleh
                         {{ config('app.owner') }}.</p>
                 </div>

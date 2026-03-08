@@ -1,9 +1,11 @@
 <x-layouts.app title="Produk">
 
     <x-slot:actions>
-        <a href="{{ route('products.create') }}" class="btn btn-primary">
-            <i class="ti ti-plus me-1"></i> Tambah Produk
-        </a>
+        @can('products:create')
+            <a href="{{ route('products.create') }}" class="btn btn-primary">
+                <i class="ti ti-plus me-1"></i> Tambah Produk
+            </a>
+        @endcan
     </x-slot:actions>
 
     {{-- Filters --}}
@@ -130,24 +132,30 @@
                                 </td>
                                 <td class="text-end">
                                     <div class="d-flex gap-1 justify-content-end">
-                                        <a href="{{ route('products.show', $product) }}"
-                                            class="btn btn-sm btn-outline-info" title="Detail">
-                                            <i class="ti ti-eye"></i>
-                                        </a>
-                                        <a href="{{ route('products.edit', $product) }}"
-                                            class="btn btn-sm btn-outline-secondary" title="Edit">
-                                            <i class="ti ti-pencil"></i>
-                                        </a>
-                                        <button type="button" class="btn btn-sm btn-outline-danger"
-                                            data-id="{{ $product->id }}" data-name="{{ $product->name }}"
-                                            onclick="confirmDelete(this)">
-                                            <i class="ti ti-trash"></i>
-                                        </button>
-                                        <form id="del-prod-{{ $product->id }}"
-                                            action="{{ route('products.destroy', $product) }}" method="POST"
-                                            class="d-none">
-                                            @csrf @method('DELETE')
-                                        </form>
+                                        @can('products:view')
+                                            <a href="{{ route('products.show', $product) }}"
+                                                class="btn btn-sm btn-outline-info" title="Detail">
+                                                <i class="ti ti-eye"></i>
+                                            </a>
+                                        @endcan
+                                        @can('products:edit')
+                                            <a href="{{ route('products.edit', $product) }}"
+                                                class="btn btn-sm btn-outline-secondary" title="Edit">
+                                                <i class="ti ti-pencil"></i>
+                                            </a>
+                                        @endcan
+                                        @can('products:delete')
+                                            <button type="button" class="btn btn-sm btn-outline-danger"
+                                                data-id="{{ $product->id }}" data-name="{{ $product->name }}"
+                                                onclick="confirmDelete(this)">
+                                                <i class="ti ti-trash"></i>
+                                            </button>
+                                            <form id="del-prod-{{ $product->id }}"
+                                                action="{{ route('products.destroy', $product) }}" method="POST"
+                                                class="d-none">
+                                                @csrf @method('DELETE')
+                                            </form>
+                                        @endcan
                                     </div>
                                 </td>
                             </tr>
@@ -156,7 +164,9 @@
                                 <td colspan="8" class="text-center text-muted py-5">
                                     <i class="ti ti-package-off fs-30 d-block mb-2"></i>
                                     Tidak ada produk yang ditemukan.
-                                    <a href="{{ route('products.create') }}">Tambah produk</a>
+                                    @can('products:create')
+                                        <a href="{{ route('products.create') }}">Tambah produk</a>
+                                    @endcan
                                 </td>
                             </tr>
                         @endforelse

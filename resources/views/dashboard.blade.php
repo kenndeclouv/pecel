@@ -64,9 +64,9 @@
                 </div>
             @endforeach
         </div>
-        <div class="row">
+        <div class="row mb-4">
             <div class="col-12 col-md-8">
-                <div class="card">
+                <div class="card mb-0">
                     <div
                         class="card-header border-bottom border-dashed d-flex align-items-center justify-content-between">
                         <div class="d-flex align-items-center gap-2">
@@ -86,7 +86,7 @@
                 </div>
             </div>
             <div class="col-12 col-md-4">
-                <div class="card mb-4">
+                <div class="card mb-0 h-100">
                     <div class="card-header border-bottom border-dashed d-flex align-items-center gap-2">
                         <i class="ti ti-chart-donut text-primary fs-18"></i>
                         <h5 class="header-title mb-0">Status Pesanan</h5>

@@ -1,9 +1,11 @@
 <x-layouts.app title="Kategori Produk">
 
     <x-slot:actions>
-        <a href="{{ route('categories.create') }}" class="btn btn-primary">
-            <i class="ti ti-plus me-1"></i> Tambah Kategori
-        </a>
+        @can('categories:create')
+            <a href="{{ route('categories.create') }}" class="btn btn-primary">
+                <i class="ti ti-plus me-1"></i> Tambah Kategori
+            </a>
+        @endcan
     </x-slot:actions>
 
     <div class="row">
@@ -70,20 +72,24 @@
                                         <td class="text-center text-muted">{{ $category->sort_order }}</td>
                                         <td class="text-end">
                                             <div class="d-flex gap-1 justify-content-end">
-                                                <a href="{{ route('categories.edit', $category) }}"
-                                                    class="btn btn-sm btn-outline-secondary" title="Edit">
-                                                    <i class="ti ti-pencil"></i>
-                                                </a>
-                                                <button type="button" class="btn btn-sm btn-outline-danger"
-                                                    title="Hapus" data-id="{{ $category->id }}"
-                                                    data-name="{{ $category->name }}" onclick="confirmDelete(this)">
-                                                    <i class="ti ti-trash"></i>
-                                                </button>
-                                                <form id="del-cat-{{ $category->id }}"
-                                                    action="{{ route('categories.destroy', $category) }}"
-                                                    method="POST" class="d-none">
-                                                    @csrf @method('DELETE')
-                                                </form>
+                                                @can('categories:edit')
+                                                    <a href="{{ route('categories.edit', $category) }}"
+                                                        class="btn btn-sm btn-outline-secondary" title="Edit">
+                                                        <i class="ti ti-pencil"></i>
+                                                    </a>
+                                                @endcan
+                                                @can('categories:delete')
+                                                    <button type="button" class="btn btn-sm btn-outline-danger"
+                                                        title="Hapus" data-id="{{ $category->id }}"
+                                                        data-name="{{ $category->name }}" onclick="confirmDelete(this)">
+                                                        <i class="ti ti-trash"></i>
+                                                    </button>
+                                                    <form id="del-cat-{{ $category->id }}"
+                                                        action="{{ route('categories.destroy', $category) }}"
+                                                        method="POST" class="d-none">
+                                                        @csrf @method('DELETE')
+                                                    </form>
+                                                @endcan
                                             </div>
                                         </td>
                                     </tr>
@@ -91,8 +97,10 @@
                                     <tr>
                                         <td colspan="8" class="text-center text-muted py-4">
                                             <i class="ti ti-category-2 fs-24 d-block mb-2"></i>
-                                            Belum ada kategori. <a href="{{ route('categories.create') }}">Buat
-                                                sekarang</a>
+                                            Belum ada kategori.
+                                            @can('categories:create')
+                                                <a href="{{ route('categories.create') }}">Buat sekarang</a>
+                                            @endcan
                                         </td>
                                     </tr>
                                 @endforelse

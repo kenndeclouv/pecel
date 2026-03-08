@@ -1,9 +1,11 @@
 <x-layouts.app title="Roles">
 
     <x-slot:actions>
-        <a href="{{ route('roles.create') }}" class="btn btn-primary">
-            <i class="ti ti-plus me-1"></i> Tambah Role
-        </a>
+        @can('roles:create')
+            <a href="{{ route('roles.create') }}" class="btn btn-primary">
+                <i class="ti ti-plus me-1"></i> Tambah Role
+            </a>
+        @endcan
     </x-slot:actions>
 
     <div class="row">
@@ -42,25 +44,29 @@
                                         </td>
                                         <td class="text-end">
                                             <div class="d-flex gap-1 justify-content-end">
-                                                <a href="{{ route('roles.permissions', $role) }}"
-                                                    class="btn btn-sm btn-outline-primary" title="Atur Permission">
-                                                    <i class="ti ti-shield-check me-1"></i> Permissions
-                                                </a>
-                                                <a href="{{ route('roles.edit', $role) }}"
-                                                    class="btn btn-sm btn-outline-secondary" title="Edit Role">
-                                                    <i class="ti ti-pencil"></i>
-                                                </a>
-                                                <button type="button" class="btn btn-sm btn-outline-danger"
-                                                    title="Hapus Role" data-role-id="{{ $role->id }}"
-                                                    data-role-name="{{ $role->name }}" onclick="confirmDelete(this)">
-                                                    <i class="ti ti-trash"></i>
-                                                </button>
-                                                <form id="delete-form-{{ $role->id }}"
-                                                    action="{{ route('roles.destroy', $role) }}" method="POST"
-                                                    class="d-none">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                </form>
+                                                @can('roles:edit')
+                                                    <a href="{{ route('roles.permissions', $role) }}"
+                                                        class="btn btn-sm btn-outline-primary" title="Atur Permission">
+                                                        <i class="ti ti-shield-check me-1"></i> Permissions
+                                                    </a>
+                                                    <a href="{{ route('roles.edit', $role) }}"
+                                                        class="btn btn-sm btn-outline-secondary" title="Edit Role">
+                                                        <i class="ti ti-pencil"></i>
+                                                    </a>
+                                                @endcan
+                                                @can('roles:delete')
+                                                    <button type="button" class="btn btn-sm btn-outline-danger"
+                                                        title="Hapus Role" data-role-id="{{ $role->id }}"
+                                                        data-role-name="{{ $role->name }}" onclick="confirmDelete(this)">
+                                                        <i class="ti ti-trash"></i>
+                                                    </button>
+                                                    <form id="delete-form-{{ $role->id }}"
+                                                        action="{{ route('roles.destroy', $role) }}" method="POST"
+                                                        class="d-none">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                    </form>
+                                                @endcan
                                             </div>
                                         </td>
                                     </tr>
@@ -68,7 +74,10 @@
                                     <tr>
                                         <td colspan="5" class="text-center text-muted py-4">
                                             <i class="ti ti-shield-off fs-24 d-block mb-2"></i>
-                                            Belum ada role. <a href="{{ route('roles.create') }}">Buat sekarang</a>
+                                            Belum ada role.
+                                            @can('roles:create')
+                                                <a href="{{ route('roles.create') }}">Buat sekarang</a>
+                                            @endcan
                                         </td>
                                     </tr>
                                 @endforelse

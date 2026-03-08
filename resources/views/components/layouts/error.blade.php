@@ -3,13 +3,8 @@
 
 <head>
     <meta charset="utf-8" />
-    <title>Error 401 | Boron - Responsive Neubrutalism Bootstrap 5 Admin Dashboard</title>
+    <title>Error 401 | {{ config('app.name') }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta content="A fully featured admin theme which can be used to build CRM, CMS, etc." name="description" />
-    <meta content="Coderthemes" name="author" />
-
-    <!-- App favicon -->
-    <link rel="shortcut icon" href="{{ asset('assets/images/favicon.ico') }}">
 
     <!-- Theme Config Js -->
     <script src="{{ asset('assets/js/config.js') }}"></script>
@@ -29,10 +24,7 @@
         <div class="row g-0 justify-content-center w-100 m-xxl-5 px-xxl-4 m-3">
             <div class="col-xxl-4 col-xl-4 col-lg-5 col-md-6">
                 <div class="card overflow-hidden text-center h-100 p-xxl-4 p-3 mb-0">
-                    <a href="index.html" class="auth-brand mb-3">
-                        <img src="{{ asset('assets/images/logo-dark.png') }}" alt="dark logo" height="24" class="logo-dark">
-                        <img src="{{ asset('assets/images/logo.png') }}" alt="logo light" height="24" class="logo-light">
-                    </a>
+                    <x-logo></x-logo>
 
 
                     {{ $slot }}

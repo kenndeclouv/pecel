@@ -1,9 +1,11 @@
 <x-layouts.app title="Users">
 
     <x-slot:actions>
-        <a href="{{ route('users.create') }}" class="btn btn-primary">
-            <i class="ti ti-user-plus me-1"></i> Tambah User
-        </a>
+        @can('users:create')
+            <a href="{{ route('users.create') }}" class="btn btn-primary">
+                <i class="ti ti-user-plus me-1"></i> Tambah User
+            </a>
+        @endcan
     </x-slot:actions>
 
     <div class="row">
@@ -55,24 +57,28 @@
                                         <td class="text-muted fs-12">{{ $user->created_at->format('d M Y') }}</td>
                                         <td class="text-end">
                                             <div class="d-flex gap-1 justify-content-end">
-                                                <a href="{{ route('users.edit', $user) }}"
-                                                    class="btn btn-sm btn-outline-secondary" title="Edit User">
-                                                    <i class="ti ti-pencil"></i>
-                                                </a>
-                                                @if ($user->id !== auth()->id())
-                                                    <button type="button" class="btn btn-sm btn-outline-danger"
-                                                        title="Hapus User" data-user-id="{{ $user->id }}"
-                                                        data-user-name="{{ $user->name }}"
-                                                        onclick="confirmDelete(this)">
-                                                        <i class="ti ti-trash"></i>
-                                                    </button>
-                                                    <form id="delete-user-{{ $user->id }}"
-                                                        action="{{ route('users.destroy', $user) }}" method="POST"
-                                                        class="d-none">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                    </form>
-                                                @endif
+                                                @can('users:edit')
+                                                    <a href="{{ route('users.edit', $user) }}"
+                                                        class="btn btn-sm btn-outline-secondary" title="Edit User">
+                                                        <i class="ti ti-pencil"></i>
+                                                    </a>
+                                                @endcan
+                                                @can('users:delete')
+                                                    @if ($user->id !== auth()->id())
+                                                        <button type="button" class="btn btn-sm btn-outline-danger"
+                                                            title="Hapus User" data-user-id="{{ $user->id }}"
+                                                            data-user-name="{{ $user->name }}"
+                                                            onclick="confirmDelete(this)">
+                                                            <i class="ti ti-trash"></i>
+                                                        </button>
+                                                        <form id="delete-user-{{ $user->id }}"
+                                                            action="{{ route('users.destroy', $user) }}" method="POST"
+                                                            class="d-none">
+                                                            @csrf
+                                                            @method('DELETE')
+                                                        </form>
+                                                    @endif
+                                                @endcan
                                             </div>
                                         </td>
                                     </tr>
@@ -80,7 +86,10 @@
                                     <tr>
                                         <td colspan="6" class="text-center text-muted py-4">
                                             <i class="ti ti-users-group fs-24 d-block mb-2"></i>
-                                            Belum ada user. <a href="{{ route('users.create') }}">Tambah sekarang</a>
+                                            Belum ada user.
+                                            @can('users:create')
+                                                <a href="{{ route('users.create') }}">Tambah sekarang</a>
+                                            @endcan
                                         </td>
                                     </tr>
                                 @endforelse

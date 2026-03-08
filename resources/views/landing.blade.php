@@ -128,7 +128,7 @@
     </section>
 
     {{-- ─── KENAPA PECEL BLITAR ──────────────────────────────────────────────── --}}
-    <section class="py-5" style="border-top: 2px solid var(--bs-border-color);">
+    <section class="py-5" style="border-top: 2px solid var(--bs-border-color);" id="kenapa">
         <div class="container-xl py-3">
             <div class="text-center mb-5">
                 <span class="badge bg-primary-subtle text-primary mb-2">Keunggulan Kami</span>
@@ -324,7 +324,7 @@
     </section>
 
     {{-- ─── TESTIMONI ─────────────────────────────────────────────────────────── --}}
-    <section class="py-5" style="border-top: 2px solid var(--bs-border-color);">
+    <section class="py-5" style="border-top: 2px solid var(--bs-border-color);" id="testimoni">
         <div class="container-xl py-3">
             <div class="text-center mb-5">
                 <span class="badge bg-warning-subtle text-warning mb-2">⭐ Kata Mereka</span>

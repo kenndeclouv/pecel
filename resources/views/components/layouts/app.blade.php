@@ -75,7 +75,7 @@
         <!-- ============================================================== -->
 
         <!-- Footer Start -->
-        <footer class="footer">
+        <footer class="footer mt-4">
             <div class="page-container">
                 <div class="row">
                     <div class="col-md-12 text-end">
